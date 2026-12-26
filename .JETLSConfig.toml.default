@@ -7,9 +7,9 @@ enabled = false
 # The type inference of JETLS cannot see through the @variables/@parameters macros of
 # Symbolics/ModelingToolkit and reports false method errors in the examples.
 [[diagnostic.patterns]]
-pattern = "inference/method-error"
+pattern = "^call/(no-method|ambiguous-method|keyword/unsupported)$"
 match_by = "code"
-match_type = "literal"
+match_type = "regex"
 severity = "off"
 path = "examples/**/*.jl"
 
